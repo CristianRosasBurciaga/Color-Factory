@@ -1,0 +1,151 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f5dc;
+    margin: 0;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+            "title title"
+            "generate-colors create-color"
+            "generate-button save-button"
+            "save-list save-list";
+    grid-gap: 7px;
+}
+
+h1 {
+    grid-area: title;
+    background-color: #8a8b76;
+    color: white;
+    padding: 15px;
+    margin: 0;
+    font-size: 3em;
+    text-align: center;    
+}
+
+h1, button {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+section {
+    width: 90%;
+    min-width: 0;
+    height: 240px;
+    background-color: #c0c0a4;
+    border: 1px solid black;
+    margin: 15px auto;
+
+    .colors, #color-preview {
+        border: 1.6px solid black;
+    }
+
+    .colors {
+        width: 60%;
+        aspect-ratio: 1 / 1;
+        display: inline-block;
+        background-color: rgb(0, 0, 0);
+        margin: auto auto;
+    }
+}
+
+
+#random-colors {
+    grid-area: generate-colors;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 5px;
+
+
+}
+
+#create-color {
+    grid-area: create-color;  
+    display: flex;
+    justify-content: first baseline;
+    align-items: center;
+
+    #color-preview {
+        width: 150px;
+        aspect-ratio: 1 / 1;
+        background-color: rgb(0, 0, 0);
+        margin: 0 15px;
+    }    
+}
+
+#adjust-rgb {
+    label {
+        display: block;
+        font-size: 1.5em;
+    }
+    
+    input {
+        width: 100%;
+    }
+}
+
+#save-list {
+    grid-area: save-list;
+    width: 42%;
+    height: auto;
+
+    table, th, td  {
+        border: 1px solid black;
+        border-collapse: collapse;
+        width: 100%;
+        padding: 7px 0;
+        text-align: left;
+    }
+
+    thead {
+        font-size: 1.3em;
+    }
+
+    th {
+        background-color: #c0c0a4;
+        padding-left: 5px;
+    }
+
+    .value, tr td:first-child {
+        width: 70%;
+    }
+    
+    tr:nth-child(odd) {
+        background-color: #f5f5dc;
+    }
+
+    tr:nth-child(even) {
+        background-color: #dedfbf;    
+    }
+
+    td {
+        font-size: 1.2em;
+    }
+}
+
+button {
+    background-color: #dedfbf;
+    width: 150px;;
+    height: 45px;
+    font-size: 1.1em;
+    border-radius: 6px;
+    margin: auto;
+
+    #generate-button {
+        grid-area: generate-button;
+    }
+
+    #save-button {
+        grid-area: save-button;
+    }
+}
+
+button:hover {
+    background-color: rgb(175, 176, 152);
+    cursor: pointer;
+}
+
